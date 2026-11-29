@@ -257,7 +257,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/pbakaus/impeccable",
-    "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+    "revision": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
     "path": ".agents/skills/impeccable",
     "mode": "vendored; LICENSE und NOTICE.md aus Upstream-Wurzel beigelegt, Engine-Binary wird nicht mitgeliefert",
     "vendor_id": "impeccable"
