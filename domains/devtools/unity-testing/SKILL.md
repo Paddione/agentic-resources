@@ -11,6 +11,16 @@ Suchst oder navigierst du Repo-Code, beginne am zentralen MCP-Hub `fleet-workspa
 
 Run Unity tests cheapest-first: EditMode before PlayMode, targeted filters while iterating, full unfiltered suites once per mode on final code. Never re-run a failing suite unchanged; branch on the exit code and (with `--format json`) `errors[0].code`.
 
+## Verify gate before reporting done (this host)
+
+Before reporting a Unity change as done, run the one-shot gate against the checkout you changed (main checkout or worktree) and report its verdict:
+
+```bash
+python3 ~/scripts/unity-verify.py <repo-or-project> [--tests editmode|playmode|all|none] [--filter <Class>]
+```
+
+It compiles (running Editor via `unity recompile`, otherwise batchmode `SandboxBuilder.CompileCheck`), checks the Editor console (package-internal errors from `Library/PackageCache` are listed but do not fail), runs `scripts/run-unity-tests.sh` (default EditMode) and prints one JSON verdict. Exit 0 = pass, 1 = fail (fix the code), 2 = infra (lock held, hang, nothing ran: retry). Use `--filter` while iterating and an unfiltered run on final code. `python3 ~/scripts/unity-verify.py --probe` checks the integration itself (CLI, Editor, hub Unity MCP tools).
+
 ## Run tests
 
 If the project ships a hardened batchmode wrapper (e.g., `scripts/run-unity-tests.sh` with `PLATFORMS=EditMode TEST_FILTER=<Class>`), prefer it over raw `unity test` so Editor locking, service stop/restart, stall watchdogs, and MonoScript warm-up apply automatically. See [references/runner-hardening.md](references/runner-hardening.md) for the wrapper architecture.
