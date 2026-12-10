@@ -6,17 +6,25 @@ Verified against Vitest 4.1.10 — <https://vitest.dev/api/test>, <https://vites
 
 ## Signatures and the Argument That Moved
 
-`test` (aliased `it`) and `describe` take a name, then either a body or an options object followed by a body. A bare number in the third position is still a timeout shorthand.
+`test` (aliased `it`) and `describe` take a name, then either a body or an options object followed by a body.
 
-**Options go in the second argument.** The v3 form that passed them third was removed in v4 and a third-argument object is not read — so options written that way apply nothing, silently.
+Vitest 4 throws a `TypeError` during collection when an options object follows the test body. The test never runs.
 
 ```ts
-test("retries a failed upload", { retry: 2, timeout: 10_000 }, async () => {});
+// Removed in Vitest 4
+test("uploads a file", uploadFile, { timeout: 10_000 });
+// TypeError: Signature "test(name, fn, { ... })" was deprecated in Vitest 3 and removed in Vitest 4. Please, provide options as a second argument instead.
+
+// Accepted options object
+test("uploads a file", { timeout: 10_000 }, uploadFile);
+
+// Accepted numeric timeout shorthand (milliseconds)
+test("uploads a file", uploadFile, 10_000);
 ```
 
 **Guidelines:**
 
-- MUST pass test options as the second argument; a third-argument options object is ignored.
+- MUST pass an options object as the second argument, before the test body.
 - MUST pick one of `test` or `it` per project and use it consistently.
 
 ## Modifiers

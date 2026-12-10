@@ -65,7 +65,7 @@ These are the runner-specific questions. What to assert, how a spec is named, an
 - Does every non-default timeout carry a stated reason?
 - Is each mock replacing something slow, non-deterministic, or side-effecting — or merely something inconvenient?
 - Would anyone read this snapshot, or is it large enough to be approved unread?
-- Are `.resolves` / `.rejects` assertions awaited?
+- Are `.resolves` / `.rejects` assertions awaited or returned from the test?
 - Does a new config key exist in the installed version, or is it a v3 name that does nothing?
 - Does a raised coverage threshold reflect work done, or was it lowered to pass?
 
