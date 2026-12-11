@@ -1,11 +1,16 @@
 ---
 name: vitest-testing
+<<<<<<< lokal
 description: 'Vitest-Runner konfigurieren, prüfen, laufen lassen und debuggen — Config, vi-API, Pools, Coverage, Browser Mode, hängefreier Agent-Betrieb. Trigger: vitest.config, vi.mock, vi.useFakeTimers, expect.poll, toMatchInlineSnapshot, test.extend, projects, pool, browser.instances, toMatchScreenshot, "*.test-d.ts", import.meta.vitest, veraltete Config-Keys. Testinhalt gehört zu vitest, strategieübergreifende Qualität zu sota-testing, Journeys und Server-Lebenszyklus zu e2e.'
+=======
+description: Configuring, running, or debugging the Vitest 4 runner, including checking one promise's fulfillment or rejection with `.resolves` or `.rejects` and testing real browser layout or input in Browser Mode with `expect.element`. Use unit-testing guidance for what to assert, end-to-end guidance for journeys and server lifecycle, and component guidance for test-hook attributes. Covers `vitest.config`, ignored config keys, `vi.mock`, `vi.useFakeTimers`, `expect.poll`, `toMatchInlineSnapshot`, `test.extend`, `projects`, `pool`, `browser.instances`, `toMatchScreenshot`, `*.test-d.ts`, `import.meta.vitest`, coverage, and non-interactive runs.
+>>>>>>> upstream
 user-invocable: false
 ---
 
 # Vitest Testing
 
+<<<<<<< lokal
 ## Repo-Graph zuerst (nur bei Code-Suche)
 
 Suchst oder navigierst du Repo-Code, beginne am zentralen MCP-Hub `fleet-workspace`: `search_graph` → `trace_path` → `get_code_snippet`; Übersicht via `get_architecture`/`query_graph`/`search_code`. Nicht indiziertes Projekt zuerst mit `index_repository` indizieren. Belegpfade mit `check_index_coverage` prüfen und Lücken benennen. `grep`/`rg` nur für nicht-indizierte Nicht-Code-Dateien oder als belegten Fallback. Details: SSOT-Skill `codebase-memory`.
@@ -13,6 +18,11 @@ Suchst oder navigierst du Repo-Code, beginne am zentralen MCP-Hub `fleet-workspa
 Vitest-Suite konfigurieren, starten, debuggen, reviewen: Config-Datei, vi-API, Pools, Reporter, Coverage-Provider, Browser Mode. Dazu Regeln für hängefreie, kontextsparsamer Runs.
 
 Runner-Schicht, keine Inhaltsschicht: Was zu prüfen ist, Spec-Namen, Fixture-Qualität gehören zu `vitest` bzw. `sota-testing`. Journeys, Locator-Hierarchie, Server-Lebenszyklus gehören zu e2e, Test-Hook-Konventionen (z. B. data-testid) zur Component-Fähigkeit. Anderer Runner heißt andere Fähigkeit.
+=======
+Use this skill for Vitest runner mechanics, including assertions, mocks, project configuration, coverage, reporters, and non-interactive runs. Unit-testing guidance covers what to assert, which dependencies to mock, and when a snapshot earns its place. End-to-end guidance covers journeys, locator selection, server lifecycle, and scenario coverage. Component guidance owns test-hook conventions such as `data-testid` and `testID`.
+
+These references use **Vitest 4.1.10**. When migrating or diagnosing an ignored option, check the documentation for the installed version. Each reference links the relevant [Vitest documentation](https://vitest.dev).
+>>>>>>> upstream
 
 Versionshaltung lookup-first: verifiziert gegen Vitest 4.1.10 (Node >= 20, Vite >= 6). Vitest 4 hat ca. zwei Dutzend Optionen verschoben/entfernt und ignoriert alte Namen still — v3-Antworten aus dem Netz laufen grün und wirken nicht. Maßgeblich ist die Doku der installierten Version unter <https://vitest.dev>; jede Referenz unten nennt ihre Upstream-Seite.
 
@@ -48,12 +58,21 @@ Siehe [version-discipline.md](./references/version-discipline.md):
 
 Siehe [configuration.md](./references/configuration.md):
 
+<<<<<<< lokal
 - `defineConfig` aus `vitest/config`, nicht aus `vite` (typisiert sonst `test`-Block nicht)
 - v4-Default-Excludes nur `node_modules`, `.git`; `dist` ohne Exclude gescannt
 - Haltung: `globals: false` mit expliziten Imports; `globals: true` braucht `vitest/globals`-Typen
 - `clearMocks`, `mockReset`, `restoreMocks`, `unstubEnvs`, `unstubGlobals` als Config statt Hook-Disziplin
 - `testTimeout` 5.000 ms; engste Ebene erhöhen (pro Test, `hookTimeout`)
 - `dangerouslyIgnoreUnhandledErrors` schaltet echte Prüfung ab; `experimental`-Block eigene Risikoklasse
+=======
+- `projects` as the one mechanism, replacing `workspace`, `poolMatchGlobs`, and `environmentMatchGlobs` together
+- glob, config path, and inline entries, `!` negation, and the `packages/!(business)` bracket idiom
+- the `vitest.config.*` / `vitest.<name>.config.*` naming rule a file must match to be picked up at all
+- projects not inheriting the root config — `extends: true` or `mergeConfig`, or shared setup files are simply absent
+- `coverage`, `reporters`, and `resolveSnapshotPath` being process-wide and therefore illegal in a project
+- adding a browser project alongside existing Node tests with separate file patterns and a project-scoped provider, or separating unit and integration tests by isolation
+>>>>>>> upstream
 
 ## Testprojekte
 
@@ -80,11 +99,20 @@ Siehe [environments.md](./references/environments.md):
 
 Siehe [run-lifecycle.md](./references/run-lifecycle.md):
 
+<<<<<<< lokal
 - `globalSetup` im Hauptprozess mit eigenem Scope; nur `provide`/`inject` überquert ihn
 - `setupFiles` im Worker; daher Mock-Registrierung und `expect.extend` dorthin
 - Setup-Files unter `isolate: false` erneut laufend bei gecachten Modulen
 - `globalSetup` im Watch Mode ohne Re-Run; Seed-State bleibt
 - `forceRerunTriggers`, `watchTriggerPatterns` für nicht-importierte Dateien
+=======
+- test options in the **second** argument and the collection error raised by a third-argument options object
+- `skip`, `skipIf`, `runIf`, `only`, `todo`, `fails`, `concurrent`, and `sequential`'s deprecation
+- `test.each` spreading an array case while `test.for` does not, and `for` supplying the test context
+- `aroundEach`/`aroundAll` and the `runTest` call without which nothing inside runs
+- `onTestFinished`/`onTestFailed` as the per-test cleanup that survives concurrency
+- `retry`'s error predicate, for absorbing one failure mode rather than every error the test can raise
+>>>>>>> upstream
 
 ## Test-API
 
@@ -101,22 +129,41 @@ Siehe [test-api.md](./references/test-api.md):
 
 Siehe [fixtures-and-context.md](./references/fixtures-and-context.md):
 
+<<<<<<< lokal
 - `context.expect` für Snapshots in parallelen Tests Pflicht
 - 4.1-`test.extend`-Builder mit Typinferenz; `onCleanup` einmal je Fixture
 - Scopes Test, Datei, Worker; Zugriff nur gleich oder langlebiger
 - nur destrukturierte Fixtures initialisiert (`{ database }` ungleich `context.database`)
 - `test.override` für Suite-Werte, `injected`-Fixtures aus `config.provide` je Projekt
+=======
+- awaiting `.resolves` or `.rejects` for one promise, and how a returned promise signals test completion
+- structural equality with `toEqual` or `toStrictEqual` when object types, present-`undefined` keys, or sparse array slots matter
+- `expect.objectContaining`, `expect.stringMatching`, `expect.closeTo`, and `expect.schemaMatching` for Standard Schema
+- polling a changing value with `expect.poll`, which excludes snapshots, `.resolves`, `.rejects`, and `toThrow`
+- waiting for a callback to stop throwing with `vi.waitFor` or to return a truthy value with `vi.waitUntil`
+- `expect.hasAssertions()` for a test whose assertions sit inside a callback
+- `expect.extend`'s `MatcherResult`, and why branching `pass` on `isNot` cancels out
+>>>>>>> upstream
 
 ## Assertions und Async
 
 Siehe [assertions-and-async.md](./references/assertions-and-async.md):
 
+<<<<<<< lokal
 - `toEqual` vs. `toStrictEqual` nur bei present-`undefined`-Key und Sparse-Array verschieden
 - `objectContaining`, `stringMatching`, `closeTo`, `schemaMatching` (Standard Schema)
 - `.resolves`/`.rejects` ohne await scheitern in v4, in v3 still bestanden
 - `vi.waitFor` vs. `vi.waitUntil` vs. `expect.poll`; `expect.poll` ohne Snapshots, `.rejects`, `toThrow`
 - `expect.hasAssertions()` für Assertions in Callbacks
 - `expect.extend`-`MatcherResult`; `pass`-Verzweigung auf `isNot` hebt sich auf
+=======
+- a spy seeing only calls made after it is installed, so import-time work is invisible to it
+- `mockClear` keeping the implementation, `mockReset` restoring the original, `mockRestore` restoring the descriptor
+- clearing or resetting automocked functions, and how `restoreAllMocks` restores spied properties
+- `mockThrow`/`mockThrowOnce`, `withImplementation`, and the `Once` variants for a call sequence
+- `invocationCallOrder` starting at 1 in v4, and preferring the mock matchers over reading `mock.calls`
+- `vi.defineHelper` so a shared assertion helper reports the caller's line
+>>>>>>> upstream
 
 ## Funktions-Mocks und Spies
 
@@ -217,12 +264,19 @@ Siehe [reporters-and-ci.md](./references/reporters-and-ci.md):
 
 Siehe [browser-mode.md](./references/browser-mode.md):
 
+<<<<<<< lokal
 - CSS-Layout, Computed Styles, echte Events als DOM-Shim-blinde Bugklasse
 - v4-Provider als Objekte aus `@vitest/browser-playwright`, `-webdriverio`, `-preview`, keine Strings
 - Imports aus `vitest/browser`; `@vitest/browser/context` entfernt
 - `await expect.element(...)` als retrying Assertion; sync-`expect` nicht
 - `userEvent` aus `vitest/browser` für echten Input, nicht Testing-Library-Events
 - `alert`/`confirm` blockieren Thread; versiegelte ESM-Namespaces brauchen `{ spy: true }`
+=======
+- testing layout, computed style, focus, or input that needs a real browser
+- choosing a Playwright, WebdriverIO, or preview provider for a browser project, or replacing a v3 provider string
+- migrating `@vitest/browser/context` imports to `vitest/browser`, driving input with `userEvent`, and retrying locator assertions with `await expect.element(...)`
+- `alert`/`confirm` blocking the thread, and sealed ESM namespaces needing `{ spy: true }` to observe an export
+>>>>>>> upstream
 
 ## Visuelle Regression
 

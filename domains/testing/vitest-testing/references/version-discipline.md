@@ -37,7 +37,7 @@ The practical consequence is that a v3-era answer — from an older project, a b
 
 **Guidelines:**
 
-- MUST pass test options as the second argument; the third-argument form is gone, and a third argument is not read.
+- MUST pass an options object as the second argument. In the third position, an object raises a collection error and a number sets the timeout in milliseconds.
 - MUST replace `poolMatchGlobs` and `environmentMatchGlobs` with projects rather than searching for a like-for-like option; none exists.
 - MUST install a coverage provider package explicitly, since v4 no longer bundles one.
 
@@ -51,12 +51,10 @@ These pass type-check and change results:
 - Automocked getters return `undefined` instead of calling the original.
 - The `verbose` reporter prints a flat list; `tree` produces v3's nested shape.
 - Custom elements print shadow-root contents in snapshots unless `printShadowRoot: false` is set.
-- An unawaited `.resolves` / `.rejects` assertion **fails** the test rather than passing silently.
 
 **Guidelines:**
 
 - MUST review a mass snapshot rewrite after a v4 upgrade for the mock-name change specifically, rather than accepting or rejecting it wholesale.
-- MUST NOT treat a newly failing unawaited promise assertion as a v4 regression; it was a false pass before.
 
 ## Feature Gates
 
