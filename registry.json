@@ -36,7 +36,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/build-live-game",
     "mode": "vendored",
     "vendor_id": "build-live-game"
@@ -66,7 +66,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/craft-game-floors",
     "mode": "vendored",
     "vendor_id": "craft-game-floors"
@@ -128,7 +128,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/vercel-labs/skills",
-    "revision": "e7fd0e9e52f029fe87729d8185cb8caf7049f678",
+    "revision": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
     "path": "skills/find-skills",
     "mode": "vendored",
     "vendor_id": "find-skills"
@@ -143,7 +143,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/anthropics/skills",
-    "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "path": "skills/frontend-design",
     "mode": "vendored",
     "vendor_id": "frontend-design"
@@ -154,7 +154,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/generate-editor-search-query",
     "mode": "vendored",
     "vendor_id": "generate-editor-search-query"
@@ -257,7 +257,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/pbakaus/impeccable",
-    "revision": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+    "revision": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
     "path": ".agents/skills/impeccable",
     "mode": "vendored; LICENSE und NOTICE.md aus Upstream-Wurzel beigelegt, Engine-Binary wird nicht mitgeliefert",
     "vendor_id": "impeccable"
@@ -276,7 +276,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/initialize-ai-navigation",
     "mode": "vendored",
     "vendor_id": "initialize-ai-navigation"
@@ -295,7 +295,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/localize-unity-project",
     "mode": "vendored",
     "vendor_id": "localize-unity-project"
@@ -395,7 +395,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/route-audio-to-mixer-groups",
     "mode": "vendored",
     "vendor_id": "route-audio-to-mixer-groups"
@@ -477,7 +477,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/unity-cli",
     "mode": "vendored",
     "vendor_id": "unity-cli"
@@ -488,7 +488,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/unity-package-management",
     "mode": "vendored",
     "vendor_id": "unity-package-management"
@@ -499,7 +499,7 @@
    "source": "external",
    "upstream": {
     "source": "https://github.com/Unity-Technologies/skills",
-    "revision": "3e285ba9f31edd296d1da992d5d7cf1aa2f3ab7b",
+    "revision": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
     "path": "skills/unity-pipeline",
     "mode": "vendored",
     "vendor_id": "unity-pipeline"
