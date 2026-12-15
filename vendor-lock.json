@@ -25,7 +25,7 @@
       "path": "skills/find-skills",
       "dest": "domains/devtools/find-skills",
       "track": "branch",
-      "ref": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "ref": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
       "version": null
     },
     "frontend-design": {
@@ -145,7 +145,7 @@
       "path": ".agents/skills/impeccable",
       "dest": "domains/web/impeccable",
       "track": "branch",
-      "ref": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+      "ref": "b055b78f05d6f4afe79d9f6e15ea41e8e9646a46",
       "version": null
     },
     "initialize-ai-navigation": {
@@ -202,7 +202,7 @@
       "path": "plugins/python-development/skills/python-testing-patterns",
       "dest": "domains/testing/python-testing-patterns",
       "track": "branch",
-      "ref": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "ref": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
       "version": null
     },
     "route-audio-to-mixer-groups": {
@@ -226,7 +226,7 @@
       "path": "skills/sota-testing",
       "dest": "domains/testing/sota-testing",
       "track": "branch",
-      "ref": "4b18bb5ff0617a4d9fb24a0a5112a1a1e73465e8",
+      "ref": "6388dcee1b26a2b5b12bd0b8e054ef3070a42bf9",
       "version": null
     },
     "train-sentence-transformers": {
@@ -282,7 +282,7 @@
       "path": "skills/vitest",
       "dest": "domains/testing/vitest",
       "track": "branch",
-      "ref": "4d26183aa3b91563455ad335ddaecd110711b59c",
+      "ref": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "version": null
     },
     "vitest-testing": {
