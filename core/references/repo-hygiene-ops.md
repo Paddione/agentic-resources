@@ -878,4 +878,4 @@ Die Ampel wird am Anfang jedes Quick-Laufs berechnet und bei GELB/ROT im Report 
    bash ~/Bachelorprojekt/scripts/health-goals-check.sh --only=G-WT01,G-WT02,G-WT03,G-WT04,G-WT05,G-WT06
    python3 ~/scripts/repo_health_collect.py
    ```
-   Beide Läufe bleiben strikt read-only, aktualisieren aber sofort `apps/agent-board/public/health.json` (inkl. Kubernetes-ConfigMap `agent-board-health`), sodass die erledigte Hygiene unmittelbar in `/health` grün sichtbar ist.
+   Beide Läufe ändern keinen Repo-Stand, aktualisieren aber sofort das Board-Artefakt `~/apps/agent-board/public/health.json` (Dotfiles-Root — `repo_health_collect.py` nutzt standardmäßig `--repo-root ~`, unabhängig davon, aus welchem Checkout es gestartet wird; die Datei ist git-ignored Runtime-Output) inkl. Kubernetes-ConfigMap `agent-board-health`, sodass die erledigte Hygiene unmittelbar in `/health` grün sichtbar ist.
