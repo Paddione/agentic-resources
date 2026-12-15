@@ -20,9 +20,9 @@ Das einheitliche Inferenz-Gateway ist der **Devmesh LLM Router auf `:18235`** (`
 | Stufe | Worker | Modell / Rail | Kapazität | Wofür |
 |---|---|---|---|---|
 | Begrenzt | `worker` / `fast` | Qwen3.5-2B-Worker auf `:8099` (via `:18235`, `chat_secondary`) | XS/S-Dispatches | **Kleine begrenzte Partials**: Single-File-Edits, Config, Boilerplate mit exakten Ankern |
-| Standard | `default` / `chat` | Qwen3.8-27B GSQ-RCO auf `:1919` (via `:18235`, `chat_primary`, RTX 5070 Ti, 150k ctx) | 1 Slot (seriell/gequeued) | **Default für Implementierungs-Partials**: klar spezifizierte Multi-File-Änderungen, Testausführung/Reporting, Boilerplate, Doc-Sync |
-| Standard (Cloud) | `plan-worker-muse` | Muse Spark 1.3 (`opencode/muse-spark-1.3-contributor-free`) | `--cloud-slots N` (Default 1) | **Überlauf und Rückfall**: Partials, die der Direkt-Worker nicht schafft; läuft über opencode im Go-Abo |
-| Schwer | `local` (`reasoning`) | Qwen3.8-27B direkt auf `:1919` (oder `:18235` Modell `reasoning`), 153600 ctx | L-Dispatches bis ~120k | **Review / Oracle / Design + übergroße Arbeit**: Debugging mit Urteil, adversariale Review, Reasoning-lastige Meta-Arbeit |
+| Standard | `local-nvfp4` (`default` / `chat`) | `Qwen4-35B-A3B-NVFP4` auf FreeToken `:1921` (RTX 5070 Ti, DFlash 2, NVFP4 KV, 131072 ctx, `reasoning low`) bzw. `local` (`:1919`, llama.cpp) | 1 Slot (seriell/gequeued) | **Default für Implementierungs-Partials**: klar spezifizierte Multi-File-Änderungen, Testausführung/Reporting, Boilerplate, Doc-Sync |
+| Standard (Cloud) | `plan-worker-muse` | Muse Spark 1.3 (`opencode-go/muse-spark-1.3-contributor`) | `--cloud-slots N` (Default 1) | **Überlauf und Rückfall**: Partials, die der Direkt-Worker nicht schafft; läuft über opencode im Go-Abo |
+| Schwer | `qwen4-nvfp4` / `local` (`reasoning`) | `Qwen4-35B-A3B-NVFP4` direkt auf FreeToken `:1921` (`reasoning high`/`xhigh`, DFlash 2, 131072 ctx) bzw. `local` (`:1919`) | L-Dispatches bis ~90k | **Review / Oracle / Design + übergroße Arbeit**: Debugging mit Urteil, adversariale Review, Reasoning-lastige Meta-Arbeit |
 | Eskalation | `exe-muse` | Muse Spark 1.3 Contributor via OpenCode Go, 1M ctx | Cloud-Rail | Nur per Eskalationskette im Orchestrator-Prompt (lokal 2× gescheitert oder Bedarf über lokalem Fenster) |
 
 Die früheren dedizierten Standalone-Pools `:8123` (vLLM), `:8080` (Windows-4B) und `:18199` (CPU-Pool) sind abgeschaltet. Das Routing läuft konsolidiert über den Devmesh-Router auf `:18235` (live Backend-Mapping SSOT: `~/scripts/devmesh-llm-router.mjs`).

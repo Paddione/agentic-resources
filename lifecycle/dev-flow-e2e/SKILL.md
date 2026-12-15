@@ -292,7 +292,7 @@ zu heben. Diese Stufe läuft **nur manuell/agentisch**, nie automatisiert in der
 3. **Optional — Vision-gestützte Verifikation:** Screenshots aus dem Testlauf an das lokale
    vision-fähige Modell senden und die Antwort (UI-Elemente, Text, Positionierung korrekt?)
    ins Testergebnis einbetten. Der Weg führt über den **Devmesh Router auf `127.0.0.1:18235`**
-   (oder direkt `:1919` Qwen3.8-27B mit mmproj-Vision):
+   (oder direkt `:1921` FreeToken `Qwen4-35B-A3B-NVFP4` / `:1919` `Qwen4-35B-A3B` mit Vision):
    ```bash
    curl -sf -m 3 http://127.0.0.1:18235/v1/models | grep -qE 'chat_primary|default|qwen' \
      && echo "Vision/LLM verfuegbar" \
