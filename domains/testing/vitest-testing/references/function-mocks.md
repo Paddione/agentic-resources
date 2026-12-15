@@ -28,21 +28,23 @@ Two things about that family are not obvious from the list. The `Once` twins **q
 
 ## The Three Resets, Precisely
 
-| Call          | Clears history | Resets implementation                     | Restores the original                        |
-| ------------- | -------------- | ----------------------------------------- | -------------------------------------------- |
-| `mockClear`   | yes            | no                                        | no                                           |
-| `mockReset`   | yes            | yes — back to the original implementation | no                                           |
-| `mockRestore` | yes            | yes                                       | yes — restores the spied object's descriptor |
+Verified with Vitest 4.0.0 and 4.1.10 using standalone mocks, a method spy, and a function exported by an automocked module.
 
-Picking the wrong one is a silent leak: `mockClear` on a spy whose implementation was replaced leaves the replacement in place for every later test.
+| Call                   | Global scope                                                               | Call history | Implementation and queued one-time behavior       | Original property descriptor       |
+| ---------------------- | -------------------------------------------------------------------------- | ------------ | ------------------------------------------------- | ---------------------------------- |
+| `vi.clearAllMocks()`   | All registered mocks, including `vi.fn()`, spies, and automocked functions | Clears       | Keeps both                                        | Spy stays installed                |
+| `vi.resetAllMocks()`   | Same as `vi.clearAllMocks()`                                               | Clears       | Resets to initial behavior and discards the queue | Spy stays installed                |
+| `vi.restoreAllMocks()` | Manually installed spies (`vi.spyOn`)                                      | Keeps        | Keeps both on the saved spy handle                | Reinstates the original descriptor |
 
-The `vi.clearAllMocks` / `resetAllMocks` / `restoreAllMocks` forms apply these across the file, **but reach only manually created spies** — automocked modules are untouched by all three. A suite relying on `restoreAllMocks` to undo an automock is relying on something that does not happen.
+After a reset, a bare `vi.fn()` and an automocked function return `undefined`, a `vi.fn(impl)` calls `impl`, and a method spy calls the original method while continuing to record calls. Resetting an automocked export leaves the module mocked.
+
+For one mock, `mockClear()` clears its history and `mockReset()` also resets its behavior. On a spy, `mockRestore()` does both and reinstates the descriptor. On a standalone mock it has the same effect as `mockReset()`.
 
 **Guidelines:**
 
-- MUST use `mockRestore` (or `restoreMocks: true`) for a spy whose implementation was replaced; `mockClear` leaves it installed.
-- MUST NOT rely on the `*AllMocks` calls to undo module-level automocking; they do not reach it.
-- SHOULD configure `restoreMocks` rather than calling the reset in every file.
+- MUST use `spy.mockRestore()` when cleanup needs to clear the saved spy's state as well as restore the method.
+- SHOULD use `restoreMocks: true` to restore spied properties automatically before each test.
+- MUST use the [module mocking APIs](./module-mocking.md) to remove an automock registration.
 
 ## Inspecting Calls
 

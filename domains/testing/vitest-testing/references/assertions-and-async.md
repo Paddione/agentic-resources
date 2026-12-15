@@ -1,19 +1,17 @@
 # Assertions and Async Tests
 
-Apply this reference when choosing a matcher, asserting on a promise, waiting for a value to settle, or writing a custom matcher.
+Apply this reference when choosing a matcher, asserting on one promise, polling a changing value, or writing a custom matcher.
 
 Verified against Vitest 4.1.10 — <https://vitest.dev/api/expect>
 
 ## The Three Equality Matchers
 
-`toBe` compares by `Object.is` — reference identity for objects, value for primitives. `toEqual` compares structurally. `toStrictEqual` compares structurally **and** checks types, rejecting sparse arrays and treating a present-but-`undefined` key as different from an absent one.
-
-That last distinction is the one to know: `toEqual` and `toStrictEqual` disagree exactly when a key is present with an `undefined` value, or an array is sparse.
+`toBe` compares by `Object.is`. `toEqual` compares structure, so a class instance can match a plain object with the same fields.
 
 **Guidelines:**
 
-- MUST use `toBe` for primitives and identity; it does not compare structure.
-- SHOULD pick between `toEqual` and `toStrictEqual` on whether the `undefined`-key and sparse-array distinction is part of the contract — which assertion a test should make at all is owned by the tool-agnostic unit-testing capability.
+- MUST use `toBe` for primitives and reference identity.
+- SHOULD use `toStrictEqual` when the contract distinguishes object types, an absent key from one set to `undefined`, or an empty array slot from an explicit `undefined`.
 
 ## Asymmetric Matchers
 
@@ -27,24 +25,23 @@ Asymmetric matchers match a shape rather than a value, and compose inside `toEqu
 
 ## Promises
 
-`.resolves` and `.rejects` unwrap a promise and **must be awaited**. In Vitest 4 an unawaited one fails the test rather than passing silently, which is a correction — the same code was a false pass before.
-
-An unhandled rejection anywhere fails the run by default, which is what catches a missing `await` on a fire-and-forget call.
+`.resolves` unwraps a fulfilled value and `.rejects` unwraps a rejection reason. Each matcher checks one promise. Inside an `async` test, await the outcome being asserted.
 
 ```ts
 await expect(loadUser(1)).resolves.toMatchObject({ name: "Alice" });
 await expect(loadUser(-1)).rejects.toThrow("not found");
 ```
 
+The `expect` guide says an unawaited assertion fails in Vitest 4. In 4.1.10 a matching, unawaited `.resolves` assertion can pass with a [warning from the assertion tracker](https://github.com/vitest-dev/vitest/blob/db616d227b6e0cb07a94f5d1bba262ee95db7e46/packages/expect/src/utils.ts#L53-L68).
+
 **Guidelines:**
 
-- MUST `await` every `.resolves` and `.rejects` assertion.
-- MUST NOT set `dangerouslyIgnoreUnhandledErrors` to silence a rejection; find the unawaited call.
-- MUST make the test function `async` and await it, rather than returning a promise from a chain the runner cannot see.
+- MUST await the matcher or return its promise from the test. Vitest waits for a returned promise, including a returned `.then(...)` chain. A detached chain can run after the test finishes.
+- MUST NOT silence an unhandled rejection with `dangerouslyIgnoreUnhandledErrors`. Trace the rejected promise.
 
 ## Waiting for a Value
 
-Three primitives, with different failure semantics:
+When the value can change between reads, `await expect.poll(() => readStatus()).toBe("ready")` runs the callback again until the matcher passes or times out.
 
 | Primitive      | Retries until                | Notes                                                 |
 | -------------- | ---------------------------- | ----------------------------------------------------- |
@@ -55,12 +52,11 @@ Three primitives, with different failure semantics:
 **Guidelines:**
 
 - MUST NOT use a fixed sleep in place of these; a sleep is either flaky or slow.
-- MUST choose `expect.poll` only for assertions it supports; the excluded forms fail confusingly rather than clearly.
 - SHOULD reach for a fake clock before a waiter when the thing being waited on is a timer the test controls.
 
 ## Guarding a Test That Asserts Nothing
 
-An assertion inside a callback or a `.then` chain may never run, and the test still passes. `expect.hasAssertions()` and `expect.assertions(n)` close that hole; `expect.unreachable()` marks a branch that should not be taken.
+A callback may never run, leaving its assertions unchecked. `expect.hasAssertions()` and `expect.assertions(n)` close that hole; `expect.unreachable()` marks a branch that should not be taken.
 
 `expect.soft` collects several failures in one run instead of stopping at the first — useful when the assertions are independent, misleading when a later one only makes sense if an earlier one held.
 

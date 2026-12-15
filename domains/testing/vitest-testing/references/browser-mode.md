@@ -4,52 +4,46 @@ Apply this reference when a test needs a real browser — component rendering, C
 
 Verified against Vitest 4.1.10, where Browser Mode is stable — <https://vitest.dev/guide/browser/>
 
-## What It Buys
+## Choosing Browser Mode
 
-A DOM shim reimplements browser APIs in JavaScript. Browser Mode runs the tests in an actual browser, which is the only way to see the class of bug a shim cannot produce: CSS layout and computed styles, real event dispatch and bubbling, focus and selection behavior, and APIs the shim stubs approximately.
-
-That confidence costs startup time and a browser binary in CI, so it is a per-suite decision rather than a default.
+Browser Mode exercises a browser engine’s layout, computed styles, focus, and input handling. Budget for browser startup and a browser binary in CI.
 
 **Guidelines:**
 
-- SHOULD move a test to Browser Mode when it depends on layout, computed style, or real event behavior, rather than stubbing more of the shim.
-- SHOULD keep pure logic in a `node` environment; a browser adds nothing there.
+- SHOULD use Browser Mode when the result depends on real rendering or input.
+- SHOULD keep pure logic tests in Node.
 
-## Setup Changed in v4
+## Provider Setup
 
-Three things moved, and a v3-era config fails on all of them:
+`vitest init browser` scaffolds the dependencies and configuration. For an existing Node suite, follow the [Node and browser project example](./test-projects.md#node-and-browser-projects) to enable the provider only for browser tests. Browser Mode uses port 63315 by default. Component tests also need the framework's Vite plugin when the framework requires one.
 
-- The provider is an **object from a separately installed package** — `@vitest/browser-playwright`, `@vitest/browser-webdriverio`, or `@vitest/browser-preview` — not the string it was in v3.
-- Browser APIs import from **`vitest/browser`**; the `@vitest/browser/context` and `@vitest/browser/utils` paths are gone, and the `@vitest/browser` package is no longer needed.
-- `preview` is no longer the default provider.
+**Guidelines:**
 
-`vitest init browser` scaffolds the dependencies and config. Vitest reserves port 63315 to avoid colliding with a dev server, and the framework's own Vite plugin must be installed.
+- MUST configure an official or custom provider factory result for each browser instance. An instance inherits `test.browser.provider` unless its `test.browser.instances` entry supplies its own `provider`. For an official provider, install its package (`@vitest/browser-playwright`, `@vitest/browser-webdriverio`, or `@vitest/browser-preview`).
+- SHOULD use Playwright for parallel browser tests in CI. Playwright and WebdriverIO send input through their browser drivers. The preview provider simulates events and suits local preview.
+
+## Locators and Interaction
+
+The suite renders a Help button whose tooltip appears on CSS `:hover` and a visible Settings heading outside the button’s hover area. With Playwright or WebdriverIO, hover the heading first so a previous test’s pointer position cannot affect the initial visibility check.
 
 ```ts
-browser: {
-  enabled: true,
-  provider: playwright(),
-  instances: [{ browser: "chromium" }],
-}
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+
+test("shows help on hover", async () => {
+  const tooltip = page.getByRole("tooltip", { includeHidden: true });
+  await userEvent.hover(page.getByRole("heading", { name: "Settings" }));
+  await expect.element(tooltip).not.toBeVisible();
+  await userEvent.hover(page.getByRole("button", { name: "Help" }));
+  await expect.element(tooltip).toBeVisible();
+});
 ```
 
 **Guidelines:**
 
-- MUST install a provider package and pass its object; a provider string does not resolve in v4.
-- MUST import browser APIs from `vitest/browser`.
-- SHOULD choose Playwright for CI — it parallelizes and drives through CDP — and reserve `preview` for local development, since it simulates events rather than driving them.
-
-## Locators and Interaction
-
-`page.getByRole`, `getByLabelText`, `getByTestId` and their siblings return locators. Assertions on them are **asynchronous**: `await expect.element(locator).toBeVisible()`, not the synchronous `expect` used elsewhere.
-
-`userEvent` from `vitest/browser` drives interaction through CDP or WebDriver — real input, not synthesized events. This is a different thing from `@testing-library/user-event`, which dispatches synthetic events; mixing them in one suite produces inconsistent behavior.
-
-**Guidelines:**
-
-- MUST `await expect.element(...)` for DOM assertions in Browser Mode; the synchronous form does not retry.
-- MUST use `userEvent` from `vitest/browser` rather than the Testing Library equivalent, and not both.
-- SHOULD follow the project's existing locator conventions; a capability owning end-to-end tests defines the fallback hierarchy, and a component capability defines the test-hook attributes.
+- MUST import `page` and `userEvent` from `vitest/browser` in v4. It replaces `@vitest/browser/context`. Mixing Testing Library's synthetic input with provider-driven interactions gives inconsistent results.
+- MUST await `expect.element(locator)` for a DOM assertion that retries until it passes or times out. A synchronous assertion checks once.
+- SHOULD follow the project's locator and test-hook conventions when choosing among `getByRole`, `getByLabelText`, and `getByTestId`.
 
 ## Rendering Components
 
@@ -71,12 +65,3 @@ browser: {
 
 - MUST mock dialog APIs explicitly in any test whose code path can reach one.
 - MUST use `{ spy: true }` to observe a module export in Browser Mode; direct spying fails on the sealed namespace.
-
-## Keep the Suites Separate
-
-Browser and Node tests want different environments, isolation, and startup costs. Splitting them into `projects` lets one run cover both without either paying the other's overhead.
-
-**Guidelines:**
-
-- SHOULD define browser tests as their own project rather than toggling `browser.enabled` for the whole suite.
-- MUST NOT run the whole suite in a browser to accommodate a handful of component tests.

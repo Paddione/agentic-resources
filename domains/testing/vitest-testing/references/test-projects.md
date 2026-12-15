@@ -15,6 +15,44 @@ A project list accepts glob patterns, paths to config files, and inline configur
 - MUST express per-glob environment or pool differences as projects; the matching options that once did this no longer exist.
 - MUST NOT keep a `vitest.workspace.ts` file on v4; it is not read.
 
+## Node and Browser Projects
+
+For a suite with Node tests under `tests/unit/` and browser tests under `tests/browser/`, only the browser project needs Playwright in `vitest.config.ts`.
+
+```ts
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    projects: [
+      {
+        test: {
+          name: "unit",
+          environment: "node",
+          include: ["tests/unit/**/*.test.ts"],
+        },
+      },
+      {
+        test: {
+          name: "browser",
+          include: ["tests/browser/**/*.test.ts"],
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
+  },
+});
+```
+
+**Guidelines:**
+
+- MUST adapt the patterns to the suite so every existing Node test still runs in Node and each browser test runs only in the browser project. For shared setup files or aliases, see [Inheritance Is Off by Default](#inheritance-is-off-by-default).
+
 ## Naming Rules
 
 A file used as a project config must be named `vitest.config.*`, `vite.config.*`, or the `vitest.<name>.config.*` / `vite.<name>.config.*` form where `<name>` is letters, digits, underscores, or hyphens. A file outside those patterns is not picked up.
@@ -35,7 +73,7 @@ Two ways to opt in — `extends: true` on the project entry, or `mergeConfig` co
 **Guidelines:**
 
 - MUST set `extends: true`, or compose with `mergeConfig`, on any project that needs root-level plugins, aliases, or setup files.
-- MUST add the root config to the project list explicitly when its tests should still run.
+- MUST include the root config in the project list if it should run as a project. Explicit inline projects can also select its former tests.
 
 ## Process-Wide Options
 
@@ -48,7 +86,7 @@ Some options configure the whole run and are therefore illegal inside a project:
 
 ## What Projects Are Actually For
 
-The common wins are a `node` project beside a `jsdom` or browser project so neither pays the other's startup cost; a unit project with isolation on beside an integration project with `fileParallelism: false` because it shares a database; and `isolate: false` enabled for the subset of tests that provably clean up after themselves rather than suite-wide.
+Integration tests that share a database can use a project with `fileParallelism: false`. Tests that provably clean up after themselves can use `isolate: false` in their project.
 
 **Guidelines:**
 
